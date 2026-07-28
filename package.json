@@ -1,0 +1,18 @@
+{
+  "name": "us-north-to-freedom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "North to Freedom — Unit 6 U.S. History journey game (TEKS 8.7C, 8.24A, 8.22B, 8.23C). Travel Harriet Tubman's real corridor from Maryland's Eastern Shore to St. Catharines, Ontario. Every graded choice tests a documented Underground Railroad method: the Saturday-night start, the North Star, Garrett's wagons, Still's ledger, station discipline, and what the Fugitive Slave Act of 1850 changed. Solo only, no timers, no competition. Server-authoritative Socket.IO backend with a live Teacher Command Center.",
+  "comment": "No npm workspaces: this drive is exFAT, which cannot host the symlinks/junctions workspace linking requires. server/ and client/ install independently; `npm install` here cascades via postinstall.",
+  "scripts": {
+    "postinstall": "npm install --prefix server --no-fund --no-audit && npm install --prefix client --no-fund --no-audit",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "node server/src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
